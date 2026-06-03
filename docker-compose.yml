@@ -1,0 +1,26 @@
+# One-command demo: brings up the ARIA agent API + Streamlit UI in mock mode
+# (no Splunk required). `docker compose up` → open http://localhost:8501
+services:
+  aria-agent:
+    build: ./aria-agent
+    container_name: aria-agent
+    environment:
+      ARIA_USE_MOCK: "true"
+      ARIA_API_PORT: "8000"
+      # Uncomment to point at a live Splunk MCP Server:
+      # ARIA_USE_MOCK: "false"
+      # SPLUNK_MCP_URL: "https://host.docker.internal:8089/services/mcp/sse"
+      # SPLUNK_MCP_TOKEN: "${SPLUNK_MCP_TOKEN}"
+      # OPENAI_API_KEY: "${OPENAI_API_KEY}"
+    ports:
+      - "8000:8000"
+
+  aria-ui:
+    build: ./ui
+    container_name: aria-ui
+    depends_on:
+      - aria-agent
+    environment:
+      ARIA_API_URL: "http://aria-agent:8000"
+    ports:
+      - "8501:8501"

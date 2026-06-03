@@ -1,0 +1,89 @@
+<form version="1.1" theme="dark">
+  <label>ARIA SOC Analyst — Overview</label>
+  <description>Autonomous triage of notable events (Foundation-Sec) and network anomaly forecasting (CDTSM).</description>
+
+  <fieldset submitButton="false" autoRun="true">
+    <input type="time" token="tr">
+      <label>Time range</label>
+      <default>
+        <earliest>-24h@h</earliest>
+        <latest>now</latest>
+      </default>
+    </input>
+  </fieldset>
+
+  <row>
+    <panel>
+      <title>Open notable events (highest risk first)</title>
+      <table>
+        <search>
+          <query>search index=notable
+| eval risk_score=tonumber(risk_score)
+| table _time, signature, user, src_ip, risk_score, _raw
+| sort - risk_score</query>
+          <earliest>$tr.earliest$</earliest>
+          <latest>$tr.latest$</latest>
+        </search>
+        <option name="count">10</option>
+        <option name="drilldown">none</option>
+        <format type="color" field="risk_score">
+          <colorPalette type="list">[#46a758,#f3d144,#f5a524,#e5484d]</colorPalette>
+          <scale type="threshold">50,70,85</scale>
+        </format>
+      </table>
+    </panel>
+  </row>
+
+  <row>
+    <panel>
+      <title>ARIA triage with Foundation-Sec (| ai)</title>
+      <table>
+        <search>
+          <query>search index=notable
+| head 5
+| table _time, signature, user, src_ip, risk_score, _raw
+| ai prompt="Triage this SOC alert. Return JSON with keys severity, mitre_techniques, cvss_estimate, rationale, next_action.\nsig={signature} user={user} src={src_ip} risk={risk_score}\nraw={_raw}" provider=Splunk model=foundation-sec-1.1-8b-instruct
+| table _time, signature, user, ai_result</query>
+          <earliest>$tr.earliest$</earliest>
+          <latest>$tr.latest$</latest>
+        </search>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+
+  <row>
+    <panel>
+      <title>Network egress with CDTSM forecast band</title>
+      <chart>
+        <search>
+          <query>index=net_traffic
+| timechart span=5m sum(bytes_out) as bytes
+| apply CDTSM bytes forecast_k=12 holdback=12 conf_interval=95 show_input=true</query>
+          <earliest>$tr.earliest$</earliest>
+          <latest>$tr.latest$</latest>
+        </search>
+        <option name="charting.chart">line</option>
+        <option name="charting.legend.placement">bottom</option>
+        <option name="charting.axisTitleY.text">bytes_out</option>
+      </chart>
+    </panel>
+    <panel>
+      <title>Detected anomalies (last hour)</title>
+      <table>
+        <search>
+          <query>index=net_traffic
+| timechart span=5m sum(bytes_out) as bytes by src_ip
+| apply CDTSM bytes forecast_k=12 holdback=12 conf_interval=95 show_input=true
+| where _time &gt; relative_time(now(),"-1h@m")
+| eval is_anomaly=if(bytes &gt; upper95 OR bytes &lt; lower95, 1, 0)
+| where is_anomaly=1
+| table _time, src_ip, bytes, predicted, upper95, lower95</query>
+          <earliest>$tr.earliest$</earliest>
+          <latest>$tr.latest$</latest>
+        </search>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+</form>

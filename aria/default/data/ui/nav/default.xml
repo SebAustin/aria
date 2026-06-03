@@ -1,0 +1,10 @@
+<nav search_view="search" color="#5cc05c">
+  <view name="aria_overview" default="true" />
+  <view name="search" />
+  <saved>
+    <collection label="ARIA Saved Searches">
+      <a href="search?q=savedsearch%20%22ARIA%20-%20Notable%20Triage%20with%20Foundation-Sec%22">Notable Triage (Foundation-Sec)</a>
+      <a href="search?q=savedsearch%20%22ARIA%20-%20CDTSM%20Network%20Anomaly%20Detection%22">CDTSM Anomaly Detection</a>
+    </collection>
+  </saved>
+</nav>

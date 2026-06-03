@@ -1,0 +1,13 @@
+# Application-level permissions for the ARIA app
+
+[]
+access = read : [ * ], write : [ admin, sc_admin, power ]
+export = system
+
+[savedsearches]
+access = read : [ * ], write : [ admin, sc_admin, power ]
+export = system
+
+[views]
+access = read : [ * ], write : [ admin, sc_admin ]
+export = system

@@ -1,0 +1,68 @@
+.aria-title {
+  font-size: 2.6rem;
+  margin-bottom: 0;
+  letter-spacing: -0.02em;
+}
+.aria-sub {
+  color: #9aa0a6;
+  margin-top: -0.4rem;
+  font-size: 1.05rem;
+}
+
+/* severity badge */
+.sev-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* MITRE chips */
+.ttp-chip {
+  display: inline-block;
+  background: #1f2933;
+  color: #7fd1ff;
+  border: 1px solid #2f4858;
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin: 2px 4px 2px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+}
+
+/* agent step tree */
+.step {
+  border-left: 3px solid #333;
+  padding: 8px 12px;
+  margin: 6px 0;
+  border-radius: 0 6px 6px 0;
+  background: #11151a;
+}
+.step.done   { border-left-color: #46a758; }
+.step.active { border-left-color: #f5a524; background: #1a1206; }
+.step.pending{ border-left-color: #333; opacity: 0.55; }
+.step-head { display: flex; align-items: center; gap: 6px; }
+.step-ms {
+  margin-left: auto;
+  color: #6b7280;
+  font-size: 0.75rem;
+  font-family: ui-monospace, monospace;
+}
+.step-detail {
+  color: #c7ccd1;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  padding-left: 22px;
+}
+.spinner {
+  width: 10px; height: 10px;
+  border: 2px solid #f5a524;
+  border-top-color: transparent;
+  border-radius: 50%;
+  display: inline-block;
+  margin-left: 6px;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }

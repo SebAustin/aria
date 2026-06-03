@@ -1,0 +1,40 @@
+name: Splunk AppInspect
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  appinspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Package Splunk App
+        run: |
+          mkdir -p dist
+          # Exclude vendored libs / build cruft from the package.
+          tar --exclude='aria/bin/lib/*' \
+              --exclude='__pycache__' \
+              -czf dist/aria.tgz aria/
+          ls -lh dist/
+
+      - name: Run AppInspect (cloud + future tags)
+        uses: splunk/appinspect-cli-action@v1
+        with:
+          app_path: dist/aria.tgz
+          included_tags: cloud,future
+
+      - name: Upload AppInspect report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: appinspect-report
+          path: "*.html"
+          if-no-files-found: ignore

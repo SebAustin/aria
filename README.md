@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo_banner.png" alt="ARIA — Autonomous Reconnaissance & Incident Analyst" width="100%"></p>
+
 # 🛡️ ARIA — Autonomous Reconnaissance & Incident Analyst
 
 [![AppInspect](https://github.com/SebAustin/aria/actions/workflows/appinspect.yml/badge.svg)](https://github.com/SebAustin/aria/actions/workflows/appinspect.yml)

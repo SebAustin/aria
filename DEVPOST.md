@@ -2,6 +2,36 @@
 
 > Paste these fields into the Devpost form. "Built With" is grepped by judges — keep it exhaustive.
 
+## Project name
+**ARIA** — Autonomous Reconnaissance & Incident Analyst
+
+**Tagline / elevator pitch:**
+> The autonomous SOC analyst that triages Splunk alerts in 90 seconds — without a human reading a single raw log.
+
+## Logo / media
+- Thumbnail (square): `assets/logo.png` (512×512) — `https://raw.githubusercontent.com/SebAustin/aria/main/assets/logo.png`
+- Header (banner): `assets/logo_banner.png` (1500×500) — `https://raw.githubusercontent.com/SebAustin/aria/main/assets/logo_banner.png`
+
+## Vision
+SOC teams are drowning — 500 alerts a day, ~45 minutes each, most never investigated. ARIA's
+vision is a tireless Tier-1 analyst that lives inside your SIEM: it reads the logs so humans don't
+have to. By chaining Splunk's MCP Server, Foundation-Sec, and Cisco CDTSM into a transparent agent
+graph, ARIA turns raw notable events into a decision — severity, MITRE TTPs, and a recommended
+action — in 90 seconds, with its reasoning visible at every step. The goal isn't to replace
+analysts; it's to give every alert the attention only the top 5% get today.
+
+## Categories / tags
+- ✅ **Artificial Intelligence / Machine Learning** — core (Foundation-Sec LLM + CDTSM time-series ML in an agentic loop)
+- ✅ **Cybersecurity / Enterprise** — SOC / SecOps triage tool
+- ❌ **Web3 / Blockchain** — N/A; ARIA contains no blockchain, crypto, or decentralization. Do not tag.
+
+## Is it an AI agent?
+**Yes.** ARIA is a LangGraph `StateGraph` agent with four nodes (Collect → Analyse → Forecast →
+Assemble). It autonomously calls tools over the Splunk MCP Server (`splunk_run_query`,
+`splunk_get_metadata`, `splunk_run_saved_search`), reasons with Foundation-Sec, acts on its
+findings, and streams its intermediate reasoning steps to the UI. The in-Splunk path uses
+`splunklib.ai.Agent` with a `ToolRegistry`. It is a genuine multi-step agent, not a single prompt call.
+
 ## Inspiration
 SOC analysts face an impossible scale problem: hundreds of alerts daily, each requiring
 manual log review and MITRE mapping. ARIA applies production agentic patterns to security

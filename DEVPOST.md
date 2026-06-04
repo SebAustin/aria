@@ -12,7 +12,10 @@
 - Thumbnail (square): `assets/logo.png` (512×512) — `https://raw.githubusercontent.com/SebAustin/aria/main/assets/logo.png`
 - Header (banner): `assets/logo_banner.png` (1500×500) — `https://raw.githubusercontent.com/SebAustin/aria/main/assets/logo_banner.png`
 
-## Vision
+## Vision (short — 245 chars, for the Devpost tagline/vision field)
+SOC teams drown in 500 alerts a day, ~45 min each. ARIA is a tireless AI analyst inside Splunk that reads the logs so humans don't have to, turning raw alerts into a decision (severity, MITRE TTPs, action) in 90 seconds with its reasoning shown.
+
+## Vision (long — for the writeup body, no length limit)
 SOC teams are drowning — 500 alerts a day, ~45 minutes each, most never investigated. ARIA's
 vision is a tireless Tier-1 analyst that lives inside your SIEM: it reads the logs so humans don't
 have to. By chaining Splunk's MCP Server, Foundation-Sec, and Cisco CDTSM into a transparent agent
